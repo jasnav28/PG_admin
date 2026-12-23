@@ -1,3 +1,27 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Dark theme for the admin panel (toggled from the top navbar). */
+html.theme-dark body { background-color: #0b1220; }
+html.theme-dark .bg-\[\#EAF0F6\] { background-color: #0b1220 !important; }
+html.theme-dark .bg-white { background-color: #111c2e !important; }
+html.theme-dark .bg-gray-50 { background-color: #0f1a2b !important; }
+html.theme-dark .bg-gray-100 { background-color: #16233a !important; }
+html.theme-dark .bg-\[\#F4F7FB\] { background-color: #16233a !important; }
+html.theme-dark .bg-\[\#FAFBFD\] { background-color: #0f1a2b !important; }
+html.theme-dark .border-gray-200,
+html.theme-dark .border-gray-100,
+html.theme-dark .border-gray-300 { border-color: #23324a !important; }
+html.theme-dark .text-gray-900 { color: #f1f5f9 !important; }
+html.theme-dark .text-gray-800,
+html.theme-dark .text-gray-700,
+html.theme-dark .text-gray-600 { color: #cbd5e1 !important; }
+html.theme-dark .text-gray-500,
+html.theme-dark .text-gray-400 { color: #94a3b8 !important; }
+html.theme-dark .text-\[\#0B2239\] { color: #e2e8f0 !important; }
+html.theme-dark input,
+html.theme-dark select,
+html.theme-dark textarea { background-color: #0f1a2b; color: #e2e8f0; }
+html.theme-dark table thead { background-color: #16233a !important; }
+html.theme-dark tbody tr { border-color: #23324a !important; }

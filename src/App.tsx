@@ -6,6 +6,7 @@ import Owners from './pages/Owners';
 import Properties from './pages/Properties';
 import Plans from './pages/Plans';
 import WhatsApp from './pages/WhatsApp';
+import Settings from './pages/Settings';
 
 function isAuthed() { return !!localStorage.getItem('accessToken'); }
 
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="properties" element={<Properties />} />
         <Route path="plans" element={<Plans />} />
         <Route path="whatsapp" element={<WhatsApp />} />
+        <Route path="settings" element={<Settings />} />
       </Route>
     </Routes>
   );

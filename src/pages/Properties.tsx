@@ -15,7 +15,7 @@ export default function Properties() {
                 <td className="p-2">{p.name}</td>
                 <td className="p-2">{p.tenant?.name}</td>
                 <td className="p-2">{p.city}</td>
-                <td className="p-2">{p.status}</td>
+                <td className="p-2 capitalize">{p.tenant?.isActive === false ? 'Suspended' : (p.status || 'active')}</td>
               </tr>
             ))}
           </tbody>

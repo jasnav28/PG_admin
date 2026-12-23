@@ -11,8 +11,8 @@ export function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState('')
   const [formData, setFormData] = useState({
-    email: 'admin',
-    password: 'admin123',
+    email: 'newadmin@pg.com',
+    password: 'newadmin123',
     rememberMe: false
   })
 

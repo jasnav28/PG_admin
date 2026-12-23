@@ -1,10 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   IconPlus, IconX, IconUsers, IconBuilding, IconPhone, IconMapPin,
   IconLayersSubtract, IconHome, IconBed, IconSearch, IconCircleCheck,
-  IconEye, IconEyeOff, IconLock,
+  IconEye, IconEyeOff, IconLock, IconTrash,
 } from '@tabler/icons-react';
 
 const EMPTY_FORM = {
@@ -65,13 +66,22 @@ function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; va
 
 export default function Owners() {
   const qc = useQueryClient();
-  const [open, setOpen] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const [open, setOpen] = useState(params.get('new') === '1');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<OwnerForm>(EMPTY_FORM);
   const [err, setErr] = useState('');
   const [notice, setNotice] = useState('');
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(params.get('q') || '');
   const [shown, setShown] = useState<Record<string, boolean>>({});
+
+  // Respond when the navbar search or "Add Owner" button sends a query.
+  useEffect(() => {
+    if (params.get('new') === '1') setOpen(true);
+    const q = params.get('q');
+    if (q) setSearch(q);
+    if (params.toString()) setParams({}, { replace: true });
+  }, [params, setParams]);
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['owners'],
@@ -117,6 +127,15 @@ export default function Owners() {
     mutationFn: async ({ id, isActive }: { id: string; isActive: boolean }) => (await api.patch(`/admin/owners/${id}/status`, { isActive })).data,
     onSuccess: () => qc.invalidateQueries({ queryKey: ['owners'] }),
     onError: (e: any) => setNotice(e?.response?.data?.message || 'Could not update status'),
+  });
+
+  const deleteOwner = useMutation({
+    mutationFn: async (id: string) => (await api.delete(`/admin/owners/${id}`)).data,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['owners'] });
+      setNotice('Owner deleted.');
+    },
+    onError: (e: any) => setNotice(e?.response?.data?.message || 'Could not delete owner'),
   });
 
   const openCreate = () => {
@@ -236,6 +255,18 @@ export default function Owners() {
                     className={`px-3 py-2 rounded-lg text-xs font-bold ${o.isActive ? 'border border-red-200 text-red-600 hover:bg-red-50' : 'bg-emerald-600 text-white hover:bg-emerald-700'}`}
                   >
                     {o.isActive ? 'Suspend' : 'Activate'}
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (window.confirm(`Delete owner "${o.ownerName || o.name}" and all their data? This cannot be undone.`)) {
+                        deleteOwner.mutate(o.id);
+                      }
+                    }}
+                    disabled={deleteOwner.isPending}
+                    className="px-3 py-2 rounded-lg border border-red-300 text-xs font-bold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                    title="Delete owner"
+                  >
+                    <IconTrash size={14} />
                   </button>
                 </div>
               </div>

@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api';
 import { useEffect, useRef, useState } from 'react';
 import {
-  IconRefresh, IconDeviceMobile, IconQrcode, IconMessageCircle,
+  IconRefresh, IconQrcode, IconMessageCircle,
   IconSend, IconCircleCheck, IconLink,
 } from '@tabler/icons-react';
 
@@ -75,14 +75,7 @@ export default function WhatsApp() {
           >
             <IconRefresh size={16} stroke={2.2} /> Refresh
           </button>
-          <a
-            href="http://localhost:8081"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#22A7E0] hover:bg-[#1b96cc] text-white text-sm font-bold"
-          >
-            <IconDeviceMobile size={16} stroke={2.2} /> Open Mobile App
-          </a>
+
         </div>
       </div>
 
